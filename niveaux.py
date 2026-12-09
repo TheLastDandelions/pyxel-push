@@ -1,21 +1,31 @@
-
 def charger_niveau(nom_fichier):
-    # Ouvre un fichier texte de niveau et renvoie une grille (liste de listes).
-    with open(nom_fichier, "r", encoding="utf-8") as fichier:
-        lignes = fichier.readlines()
+    with open(nom_fichier, "r", encoding="utf-8") as f:
+        texte = f.read()
+    
+    lines = texte.split("\n")
+    
+    grid = []
+    for line in lines:
+        grid.append(list(line))
+        
+    return grid
 
-        grille = []
-        for ligne in lignes:
-            # On enlève le saut de la ligne invisible à la fin.
-            ligne_propre = ligne.strip("\n")
-            # On transforme chaque caractère en éléments d'une liste.
-            grille.append(list(ligne_propre))
 
-    # Le "return" est sorti de la boucle pour renvoyer TOUTE la grille à la fin !
-    return grille
+def find_cases(grid, value):
+    positions = []
+    for r in range (len(grid)):
+        for c in range (len(grid[r])):
+            if grid[r][c] == value:
+                positions.append([r, c])
+    return positions
 
 if __name__ == "__main__":
-    # Ne pas oublier les guillemets autour du nom du fichier !
+    niveaux = ["niveau1.txt", "niveau2.txt", "niveau3.txt"]
+    for nom in niveaux:
+            grid = charger_niveau(nom)
+            print(nom, len(grid), len(grid[0]))
     mon_niveau = charger_niveau("niveau1.txt")
-    print("Voici la grille chargée :")
+    
     print(mon_niveau)
+    print(find_cases(mon_niveau, "$"))
+    print(find_cases(mon_niveau, "@"))
