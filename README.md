@@ -1,7 +1,7 @@
 # Pyxel Push (Sokoban)
 
 ## Description du projet
-**Pyxel Push** est une adaptation du jeu de réflexion **Sokoban** développée en Python avec la bibliothèque graphique **Pyxel**[cite: 1]. Le joueur contrôle un personnage (`@`) qui doit pousser des caisses (`$`) sur des cases cibles (`.`) à travers plusieurs niveaux (`niveau1.txt`, `niveau2.txt`, `niveau3.txt`) sans rester bloqué contre les murs (`#`)[cite: 1, 2, 3].
+**Pyxel Push** est une adaptation du jeu de réflexion **Sokoban** développée en Python avec la bibliothèque graphique **Pyxel**. Le joueur contrôle un personnage (`@`) qui doit pousser des caisses (`$`) sur des cases cibles (`.`) à travers plusieurs niveaux (`niveau1.txt`, `niveau2.txt`, `niveau3.txt`) sans rester bloqué contre les murs (`#`)[cite: 1, 2, 3].
 
 ## Installation et lancement
 
