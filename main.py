@@ -3,6 +3,8 @@ from niveaux import charger_niveau, find_cases
 from gameplay import deplacer_joueur
 
 TILE = 16
+HUD = 20
+MARGE = 4
 NIVEAUX = ["niveau1.txt", "niveau2.txt", "niveau3.txt"]
 DIRS = {
     pyxel.KEY_UP: "haut",
@@ -26,7 +28,7 @@ def taille_fenetre_max(niveaux):
         l, h = dimensions_niveau(charger_niveau(nom))
         max_l = max(max_l, l)
         max_h = max(max_h, h)
-    return max_l, max_h
+    return max_l + 2 * MARGE, max_h + HUD + 2 * MARGE
 
 
 def charger_etat(niveau_idx):
@@ -127,7 +129,7 @@ def draw():
     targets = state["targets"]
 
     offset_x = (pyxel.width - state["largeur"]) // 2
-    offset_y = max(20, (pyxel.height - state["hauteur"]) // 2)
+    offset_y = HUD + (pyxel.height - HUD - state["hauteur"]) // 2
 
     # 1. Sol et murs
     for r in range(len(grid)):
